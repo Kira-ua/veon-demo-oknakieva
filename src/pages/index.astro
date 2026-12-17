@@ -1,6 +1,7 @@
 ---
 // Головна DEMO «Вікна Києва»: блоки й порядок — design/concept.md (veon-concept sections).
 import Base from "../layouts/Base.astro";
+import geologicaCyr from "../fonts/geologica-cyrillic-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Lines from "../components/Lines.astro";
@@ -30,7 +31,7 @@ const schema = {
 };
 ---
 <Base lang="uk" title={title} description={description}>
-  <link slot="head" rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Header slot="header" />
   <Hero h1={H1} />
