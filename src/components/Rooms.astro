@@ -1,0 +1,82 @@
+---
+// Вікно для кімнати: індекс 7 кімнат зліва, справа одна «скляна» стулка з фактом (products_services[9]).
+// Для кімнат без факту в client.json характеристику не вигадуємо. Без JS усі відповіді видно підряд.
+import FutureLink from "./FutureLink.astro";
+import { ROOMS, ROOM_DEFAULT, SOON, mailto } from "../data/content";
+---
+<section id="rooms" class="block rooms" data-rec="R-006">
+  <div class="container rooms__grid">
+    <div class="rooms__side">
+      <h2>Вікно для кожної кімнати</h2>
+      <div class="rooms__index" role="tablist" aria-label="Кімнати" aria-orientation="vertical" data-tabs>
+        {ROOMS.map((r, i) => (
+          <button type="button" role="tab" id={`room-tab-${r.id}`} aria-controls={`room-${r.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={r.id}>
+            <span class="rooms__num" aria-hidden="true">{i + 1}</span>{r.name}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="glass">
+      {ROOMS.map((r, i) => (
+        <div class:list={["room", { "is-active": i === 0 }]} id={`room-${r.id}`} role="tabpanel" aria-labelledby={`room-tab-${r.id}`} data-panel={r.id}>
+          <h3>{r.name}</h3>
+          <p class="room__fact">{r.fact ?? ROOM_DEFAULT}</p>
+          <div class="room__actions">
+            <a class="btn btn--quiet btn--s" href={mailto(`Замір: вікно для кімнати «${r.name}»`)} data-rec="R-002">Замовити замір</a>
+            <FutureLink note={SOON} class="room__more">Детальніше</FutureLink>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rooms__grid { display: grid; gap: var(--space-xl); }
+  .rooms__side { display: grid; gap: var(--space-lg); align-content: start; }
+
+  .rooms__index { display: none; }
+  :global(.js) .rooms__index { display: grid; border-top: var(--impost-m) solid var(--color-frame); }
+  .rooms__index button {
+    display: flex; align-items: baseline; gap: var(--space-md); width: 100%;
+    min-height: 52px; padding: var(--space-xs) 0; text-align: left; cursor: pointer;
+    background: transparent; border: 0; border-bottom: var(--impost-s) solid var(--color-surface);
+    font: var(--weight-display) var(--text-lead)/1.2 var(--font-display); color: var(--color-muted);
+    transition: color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+  .rooms__num { font: var(--weight-strong) var(--text-sm)/1 var(--font-body); font-variant-numeric: tabular-nums; min-width: 1.25rem; }
+  .rooms__index button:hover { color: var(--color-text); }
+  .rooms__index button[aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-frame); }
+  .rooms__index button[aria-selected="true"] .rooms__num { color: var(--color-accent); }
+  .rooms__index button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  .glass { background: var(--color-surface); border: var(--impost) solid var(--color-frame); border-left-width: var(--impost); }
+  .room { display: grid; gap: var(--space-md); align-content: start; padding: var(--space-lg) var(--space-md); }
+  .room + .room { border-top: var(--impost-s) solid var(--color-frame); }
+  :global(.js) .room:not(.is-active) { display: none; }
+  :global(.js) .room.is-active { border-top: 0; animation: glass-in 240ms var(--ease-out); }
+  @keyframes glass-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .room__fact { font-size: var(--text-lead); line-height: 1.4; max-width: 34ch; }
+  .room__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xs); }
+  :global(.room__more) { min-height: 44px; font-size: var(--text-sm); }
+
+  @media (min-width: 40rem) {
+    .room { padding: var(--space-xl); }
+  }
+  @media (min-width: 60rem) {
+    .rooms__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+    .rooms__index button { font-size: var(--text-title); min-height: 60px; }
+    .rooms__index button:hover { transform: translateX(6px); }
+    /* glass sized by its text, text on top, never taller than the room index beside it */
+    .glass { display: grid; }
+    :global(.js) .glass { align-self: end; }
+    .room { padding: var(--space-xl) var(--space-2xl) var(--space-xl); align-content: start; }
+    .room h3 { font-size: var(--text-section); line-height: 1.05; }
+    :global(.js) .room.is-active { animation-duration: 320ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .room.is-active { animation: none; }
+    .rooms__index button, .rooms__index button:hover { transition: none; transform: none; }
+  }
+</style>

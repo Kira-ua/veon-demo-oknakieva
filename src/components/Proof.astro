@@ -1,0 +1,66 @@
+---
+// З чого зроблено: назви комплектуючих display-кеглем (C-005), гарантійний талон без числа років (R-005, R-007).
+// Фото робіт клієнта 470 px, сертифікати 2013–2016 рр.: у блок не ставимо (decisions.md).
+const PARTS = [
+  { name: "REHAU", country: "Німеччина", role: "Профіль вікна" },
+  { name: "Maco", country: "Австрія", role: "Фурнітура" },
+  { name: "Pilkington", country: "Англія", role: "Скло Eclipse Advantage" },
+];
+---
+<section id="proof" class="block proof" data-rec="R-007,R-005,R-010,S-R007">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="split" data-reveal><span class="ln" style="--i:0">З чого зроблене</span> <span class="ln" style="--i:1">кожне вікно</span></h2>
+      <p class="lead">Профіль, фурнітура і скло, з яких складаються наші вікна REHAU.</p>
+    </div>
+
+    <ul class="parts">
+      {PARTS.map((p) => (
+        <li class="part">
+          <p class="part__name" lang="en">{p.name}</p>
+          <p class="part__meta"><span class="part__role">{p.role}</span><span class="part__country">{p.country}</span></p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="proof__facts">
+      <p>Склопакети завтовшки 24 і 32&nbsp;мм.</p>
+      <p>Гарантійний талон на кожне вікно.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .parts {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--impost);
+    background: var(--color-frame); border: var(--impost) solid var(--color-frame); border-bottom: 0;
+  }
+  .part { display: grid; gap: var(--space-2xs); padding: var(--space-md); background: var(--color-bg); min-width: 0; container-type: inline-size; }
+  .part__name {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: clamp(1.75rem, 14cqi, 2.5rem); line-height: 1.1; letter-spacing: -0.03em;
+    overflow-wrap: break-word; min-width: 0;
+  }
+  .part__meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); font-size: var(--text-md); }
+  .part__role { font-weight: var(--weight-strong); }
+  .part__country { color: var(--color-muted); }
+
+  /* the dark rail is the bottom of the frame */
+  .proof__facts {
+    display: grid; gap: var(--space-sm); padding: var(--space-lg) var(--space-md);
+    background: var(--color-frame); color: var(--color-bg);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lead); line-height: 1.25;
+  }
+
+  @media (min-width: 40rem) {
+    .part { padding: var(--space-lg) var(--space-xl); }
+  }
+  @media (min-width: 60rem) {
+    .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .part { gap: var(--space-sm); padding: var(--space-2xl) var(--space-xl) var(--space-xl); }
+    /* the longest name (Pilkington) stays on one line inside its sash */
+    .part__name { font-size: clamp(1.75rem, 15cqi, 4.5rem); line-height: 1; }
+    .part__meta { flex-direction: column; gap: var(--space-2xs); }
+    .proof__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); padding: var(--space-lg) var(--space-xl); font-size: var(--text-title); }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// Скління та послуги: щільний текстовий блок (products_services[4–6], [10]); сторінки послуг — FutureLink.
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data/content";
+const GROUPS = [
+  { title: "Котеджі", items: ["арки", "трапеції", "трикутники", "ламіновані вікна", "тоновані склопакети"], lead: "Вікна нестандартної форми для приватного будинку." },
+  { title: "Балкони та лоджії", items: ["скління", "утеплення", "оздоблення вагонкою або ПВХ-панелями"], lead: "Під ключ, від скління до оздоблення." },
+];
+const WORKS = ["Укоси", "Підвіконня на виніс", "Встановлення і регулювання вікон", "Демонтаж і вивіз старих вікон", "Прибирання після монтажу"];
+---
+<section id="services" class="block services">
+  <div class="container">
+    <h2 class="services__h">Котеджі, балкони і все навколо вікна</h2>
+
+    <div class="services__groups">
+      {GROUPS.map((g) => (
+        <div class="group">
+          <h3>{g.title}</h3>
+          <p class="group__lead">{g.lead}</p>
+          <ul class="group__list">
+            {g.items.map((it) => <li>{it}</li>)}
+          </ul>
+          <FutureLink note={SOON} class="group__more">Детальніше</FutureLink>
+        </div>
+      ))}
+    </div>
+
+    <div class="works">
+      <h3 class="works__h">Роботи навколо вікна</h3>
+      <ul class="works__list">
+        {WORKS.map((w) => <li>{w}</li>)}
+      </ul>
+    </div>
+    <p class="small services__also">Також встановлюємо пластикові двері, офісні та торгові перегородки.</p>
+  </div>
+</section>
+
+<style>
+  .services__h { margin-bottom: var(--space-xl); }
+  .services__groups { display: grid; gap: var(--space-xl); }
+  .group { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: var(--impost-m) solid var(--color-frame); }
+  .group__lead { color: var(--color-muted); }
+  .group__list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-xs); font-size: var(--text-lead); line-height: 1.35; }
+  .group__list li { display: inline-flex; align-items: baseline; gap: var(--space-xs); }
+  .group__list li::before { content: ""; width: 10px; height: var(--impost-s); background: var(--color-frame); flex-shrink: 0; transform: translateY(-0.3em); }
+  :global(.group__more) { justify-self: start; min-height: 44px; font-size: var(--text-sm); }
+
+  .works { display: grid; gap: var(--space-md); margin-top: var(--space-2xl); padding: var(--space-lg) var(--space-md); background: var(--color-surface); border: var(--impost) solid var(--color-frame); }
+  .works__h { font-size: var(--text-lead); }
+  .works__list { display: grid; gap: var(--space-2xs); counter-reset: w; }
+  .works__list li { padding-block: var(--space-xs); border-top: var(--impost-s) solid var(--color-bg); font-weight: var(--weight-strong); }
+  .services__also { margin-top: var(--space-md); color: var(--color-muted); }
+
+  @media (min-width: 40rem) {
+    .works { padding: var(--space-xl); }
+  }
+  @media (min-width: 60rem) {
+    .services__h { margin-bottom: var(--space-2xl); }
+    .services__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
+    .works { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; gap: var(--space-xl); }
+    .works__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  }
+</style>

@@ -1,0 +1,111 @@
+/* Hallmark · shape: window-grid (the 2x2 sash of the logo as the page grid) · genre: modern-minimal · theme: custom · job: book · idea: "Вікно з логотипа — каркас сторінки: рама 2×2 знака ділить кожен екран на стулки, у кожній один перевірений факт" · vibe: "white PVC, anthracite frame, glass edge green"
+ * paper: #F4F5F1 · accent: #1D6B58 · display: Geologica · body: Golos Text · hero: custom 2x2 window frame filling the screen under the nav, H1 in the large sash, lines in the glass sash, action in the lower sash · nav: sticky light bar, 4px transom rule under it, six links in one line, mail action right · footer: narrow light transom under the contact, mark 2x2, e-mail, anchors, future pages · imagery: none (client photos 470px, certificates expired: type and frame carry the page) · signature: the page is a window; four lines are four sashes of one window; hero mullions continue as column lines
+ * axes: light/geometric-sans/chromatic-green · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no usable client photos, so the frame itself is the picture and the proof is set in display type */
+/* Hallmark · waive 7b · tokens.css --color-on-accent, --color-field · #FFFFFF is the approved on-primary and form-field colour in design/concept.md (veon-concept colors), white on #1D6B58 is 6.37:1 */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+
+/* Fonts: self-hosted, OFL (public/fonts/OFL-*.txt), latin + cyrillic subsets with Ukrainian letters. */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/golos-text-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Client design tokens, only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour: білий ПВХ, скло, антрацит, кромка скла */
+  --color-bg: #F4F5F1;
+  --color-surface: #DCE8E2;
+  --color-text: #262B2E;
+  --color-frame: #262B2E;
+  --color-muted: #535B5F;
+  --color-accent: #1D6B58;
+  --color-accent-hover: #15503F;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-field: #FFFFFF;
+  --color-field-border: #6F7A76;
+  --color-focus: #262B2E;
+  --color-focus-on-dark: #DCE8E2;
+
+  /* type */
+  --font-display: "Geologica", "Arial", system-ui, sans-serif;
+  --font-body: "Golos Text", "Arial", system-ui, sans-serif;
+  --text-display: clamp(2.625rem, 1.6rem + 3.9vw, 5.25rem); /* 42 → 84 */
+  --text-section: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);     /* 32 → 56 */
+  --text-title: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem);     /* 24 → 28 */
+  --text-lead: 1.25rem;                                      /* 20 */
+  --text-md: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);  /* 17 → 18 */
+  --text-sm: 0.9375rem;                                      /* 15 */
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 600;
+
+  /* frame: імпости 12 / 4 / 2 px */
+  --impost: 8px;
+  --impost-m: 4px;
+  --impost-s: 2px;
+
+  /* space, step 8 */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 104px;
+  --space-4xl: 160px;
+  --section-gap: clamp(5.5rem, 3.6rem + 7.4vw, 10rem); /* 88 → 160 */
+
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur: 500ms;
+  --dur-frame: 450ms;
+
+  --space: clamp(1.25rem, 4.5vw, 4rem); /* gutters 20 → 64 */
+  --container: 1312px;
+  --header-h: 64px;
+
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-tooltip: 600;
+}
+@media (min-width: 40rem) {
+  :root { --impost: 12px; --dur-frame: 700ms; }
+}
+@media (min-width: 60rem) {
+  :root { --header-h: 76px; }
+}

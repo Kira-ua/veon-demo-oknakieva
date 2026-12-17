@@ -1,0 +1,22 @@
+---
+// Знак 2×2 «Вікна Києва» (геометрія знака клієнта, в антрациті) + вордмарк. Веде на початок сторінки.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<a class:list={["logo", cls]} href="#top" aria-label="Вікна Києва, на початок сторінки">
+  <svg class="logo__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+    <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="3" />
+    <rect x="14.5" y="3" width="3" height="26" fill="currentColor" />
+    <rect x="3" y="18" width="26" height="3" fill="currentColor" />
+  </svg>
+  <span class="logo__word">Вікна Києва</span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-text); text-decoration: none; min-height: 44px; }
+  .logo__mark { width: 26px; height: 26px; flex-shrink: 0; }
+  .logo__word { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.0625rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .logo:hover .logo__word { color: var(--color-accent); }
+  @media (min-width: 25rem) { .logo { gap: var(--space-sm); } .logo__mark { width: 30px; height: 30px; } .logo__word { font-size: 1.25rem; } }
+  .logo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+</style>

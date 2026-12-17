@@ -1,0 +1,91 @@
+---
+// Фінал: рама «закривається». E-mail крупно — головне посилання; справа прев’ю форми з неактивною відправкою (demo.md §6).
+// Місце під телефон і месенджери (R-002, рішення клієнта) — у FULL поруч з e-mail; на сторінці його не показуємо.
+import { EMAIL, mailto } from "../data/content";
+---
+<section id="contact" class="block contact" data-rec="R-002,S-R006">
+  <div class="container">
+    <div class="cframe">
+      <div class="cpane cpane--main">
+        <h2 class="split" data-reveal><span class="ln" style="--i:0">Замірник приїде безкоштовно&nbsp;—</span> <span class="ln" style="--i:1">напишіть адресу</span></h2>
+        <p class="lead contact__lead">Додайте кількість вікон і зручний час. Працюємо в Києві та Київській області.</p>
+        <a class="contact__mail" href={mailto()}>{EMAIL}</a>
+        <a class="btn btn--wide" href={mailto()}>Написати листа</a>
+      </div>
+
+      <div class="cpane cpane--form">
+        <form class="lead-form" data-endpoint="" novalidate aria-describedby="form-note">
+          <h3 class="lead-form__h">Заявка на замір</h3>
+          <div class="field">
+            <label for="f-name">Ім’я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="f-need">Що потрібно</label>
+            <select id="f-need" name="need">
+              <option>Вікна</option>
+              <option>Балкон або лоджія</option>
+              <option>Котедж</option>
+              <option>Інше</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-place">Район або місто <span class="field__opt">(необов’язково)</span></label>
+            <input id="f-place" name="place" type="text" autocomplete="address-level2" />
+          </div>
+          <button class="btn btn--off btn--wide" type="button" aria-disabled="true" aria-describedby="form-note">Надіслати заявку</button>
+          <p class="small lead-form__note" id="form-note">Онлайн-заявка з’явиться в повній версії сайту. Поки що напишіть на <a class="textlink" href={mailto()}>{EMAIL}</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cframe { display: grid; border: var(--impost) solid var(--color-frame); background: var(--color-frame); gap: var(--impost); }
+  .cpane { min-width: 0; padding: var(--space-xl) var(--space-md); }
+  .cpane--main { display: grid; gap: var(--space-lg); align-content: start; background: var(--color-bg); container-type: inline-size; }
+  .cpane--form { background: var(--color-surface); }
+  .contact__lead { color: var(--color-muted); }
+  .contact__mail {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: clamp(1rem, 8cqi, 3rem); line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--color-text); white-space: nowrap; justify-self: start;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--color-accent);
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .contact__mail:hover { color: var(--color-accent); }
+  .contact__mail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+  .lead-form { display: grid; gap: var(--space-md); }
+  .lead-form__h { font-size: var(--text-lead); }
+  .field { display: grid; gap: var(--space-2xs); }
+  .field label { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+  .field__opt { font-weight: var(--weight-body); color: var(--color-muted); }
+  .field input, .field select {
+    width: 100%; min-height: 52px; padding: 0 var(--space-md);
+    font: var(--weight-body) 1rem/1.2 var(--font-body); color: var(--color-text);
+    background: var(--color-field); border: 1px solid var(--color-field-border); border-radius: var(--radius);
+    outline: 2px solid transparent; outline-offset: -3px;
+  }
+  .field input:focus-visible, .field select:focus-visible { outline-color: var(--color-focus); }
+  .field input:disabled, .field select:disabled { opacity: 0.55; cursor: not-allowed; }
+  .lead-form__note { min-height: 1lh; color: var(--color-text); }
+
+  @media (min-width: 40rem) {
+    .cpane { padding: var(--space-xl); }
+    .lead-form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
+    .lead-form__h, .lead-form .btn, .lead-form__note { grid-column: 1 / -1; }
+  }
+  @media (min-width: 60rem) {
+    .cframe { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .cpane { padding: var(--space-2xl); }
+    .cpane--main { align-content: space-between; gap: var(--space-xl); }
+    .lead-form { grid-template-columns: minmax(0, 1fr); }
+    .cpane--main .btn--wide { justify-self: start; }
+  }
+</style>

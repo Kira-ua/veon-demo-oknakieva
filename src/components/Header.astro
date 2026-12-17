@@ -1,0 +1,136 @@
+---
+// Шапка = верхня частина рами: світла, липка, імпост 4 px знизу; 6 пунктів в один рядок (R-006).
+// На телефоні: знак, «Замір», меню (details, працює без JS). Кнопка «Замір» завжди в шапці (R-001).
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, EMAIL, SOON, mailto } from "../data/content";
+---
+<header class="hdr" data-rec="R-001,R-006">
+  <div class="container hdr__in">
+    <Logo />
+
+    <nav class="hdr__nav" aria-label="Головне меню">
+      <ul>
+        {NAV.map((n) => (
+          <li>{n.href ? <a class="hdr__link" href={n.href}>{n.label}</a> : <FutureLink note={SOON} class="hdr__link">{n.label}</FutureLink>}</li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__side">
+      <a class="hdr__mail textlink" href={mailto()} data-rec="R-002">{EMAIL}</a>
+      <p class="hdr__lang" aria-label="Мова сайту"><span aria-current="true">UA</span><FutureLink note={SOON} class="hdr__lang-ru">RU</FutureLink></p>
+      <a class="btn btn--s hdr__cta" href={mailto()} data-rec="R-002"><span class="hdr__cta-long">Замовити замір</span><span class="hdr__cta-short">Замір</span></a>
+      <details class="menu" data-menu>
+        <summary class="menu__btn"><span class="menu__icon" aria-hidden="true"></span><span class="menu__label">Меню</span></summary>
+        <div class="menu__panel">
+          <ul>
+            {NAV.map((n) => (
+              <li>{n.href ? <a class="menu__link" href={n.href}>{n.label}</a> : <FutureLink note={SOON} class="menu__link">{n.label}</FutureLink>}</li>
+            ))}
+          </ul>
+          <a class="textlink menu__mail" href={mailto()}>{EMAIL}</a>
+          <p class="menu__lang">Мова: <span aria-current="true">UA</span> <FutureLink note={SOON}>RU</FutureLink></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: var(--z-sticky-nav);
+    background: var(--color-bg);
+    border-bottom: var(--impost-m) solid var(--color-frame);
+  }
+  .hdr__in { display: flex; align-items: center; gap: var(--space-lg); min-height: calc(var(--header-h) - var(--impost-m)); }
+  .hdr__nav { display: none; }
+  .hdr__side { display: flex; align-items: center; gap: var(--space-md); margin-left: auto; }
+  .hdr__mail, .hdr__lang { display: none; }
+
+  .hdr__cta-long { display: none; }
+  .hdr__side { gap: var(--space-xs); }
+  .hdr__in { gap: var(--space-xs); }
+  .hdr__cta { padding-inline: var(--space-sm); }
+  .hdr__cta::after { display: none; }
+  .menu__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu__btn { min-width: 44px; justify-content: center; }
+  :global(.hdr__nav .future-link) { min-height: 44px; font-size: var(--text-sm); font-weight: var(--weight-strong); white-space: nowrap; }
+  :global(.hdr__lang .future-link) { min-height: 44px; }
+  @media (min-width: 30rem) {
+    .hdr__side { gap: var(--space-md); }
+    .hdr__cta { padding-inline: var(--space-md); }
+    .hdr__cta::after { display: block; }
+    .menu__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  }
+
+  .hdr__nav ul { display: flex; gap: var(--space-lg); }
+  .hdr__link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text);
+    text-decoration: none; white-space: nowrap; position: relative;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  a.hdr__link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: var(--impost-s);
+    background: var(--color-accent); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  a.hdr__link:hover { color: var(--color-accent); }
+  a.hdr__link:hover::after { transform: scaleX(1); }
+  :global(.hdr__nav .future-link) { color: var(--color-muted); }
+
+  .hdr__lang { gap: var(--space-xs); align-items: center; font-size: var(--text-sm); font-weight: var(--weight-strong); margin: 0; }
+  .hdr__lang [aria-current] { color: var(--color-text); }
+
+  /* menu (phone and tablet) */
+  .menu { position: static; }
+  .menu__btn {
+    list-style: none; display: inline-flex; align-items: center; gap: var(--space-xs);
+    min-height: 44px; padding: 0 var(--space-sm); cursor: pointer;
+    font-size: var(--text-sm); font-weight: var(--weight-strong);
+    border: 2px solid var(--color-text); border-radius: var(--radius);
+  }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__btn:hover { background: var(--color-surface); }
+  .menu__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .menu__icon { position: relative; width: 16px; height: 16px; flex-shrink: 0; border: var(--impost-s) solid currentColor; }
+  .menu__icon::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - 1px); width: var(--impost-s); background: currentColor; }
+  .menu__icon::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto 0; height: var(--impost-s); background: currentColor; }
+  .menu__panel {
+    position: fixed; left: 0; right: 0; top: var(--header-h);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    background: var(--color-bg); border-bottom: var(--impost) solid var(--color-frame);
+    padding: var(--space-md) var(--space) var(--space-lg);
+    display: grid; gap: var(--space-md);
+  }
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu__panel ul { display: grid; }
+  .menu__link {
+    display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--color-surface);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); color: var(--color-text); text-decoration: none;
+  }
+  a.menu__link:hover { color: var(--color-accent); }
+  :global(.menu__panel .future-link.menu__link) { color: var(--color-muted); }
+  .menu__mail { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+  .menu__lang { font-size: var(--text-sm); color: var(--color-muted); }
+  .menu__lang [aria-current] { color: var(--color-text); font-weight: var(--weight-strong); }
+
+  @media (min-width: 40rem) {
+    .hdr__cta-long { display: inline; }
+    .hdr__cta-short { display: none; }
+  }
+  @media (min-width: 60rem) {
+    .hdr__nav { display: block; }
+    .menu { display: none; }
+    .hdr__lang { display: inline-flex; }
+    .hdr__in { gap: var(--space-xl); }
+  }
+  @media (min-width: 60rem) and (max-width: 71.99rem) {
+    .hdr__nav ul { gap: var(--space-md); }
+    .hdr__in { gap: var(--space-lg); }
+  }
+  @media (min-width: 88rem) {
+    .hdr__mail { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+  }
+</style>

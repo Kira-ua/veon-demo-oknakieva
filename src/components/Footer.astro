@@ -1,0 +1,55 @@
+---
+// Футер = вузька світла фрамуга: знак 2×2, e-mail, якорі, майбутні сторінки (FutureLink). Без заголовків (I-034).
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { EMAIL, SOON, mailto } from "../data/content";
+const ANCHORS = [
+  { label: "Вікна", href: "#lines" },
+  { label: "З чого зроблено", href: "#proof" },
+  { label: "Для кімнати", href: "#rooms" },
+  { label: "Послуги", href: "#services" },
+  { label: "Як працюємо", href: "#process" },
+  { label: "Контакти", href: "#contact" },
+];
+const FUTURE = ["Ціни", "Про компанію", "Гарантія", "Наші роботи", "Корисне", "Конфіденційність"];
+const year = new Date().getFullYear();
+---
+<footer class="ftr" data-rec="R-003,R-011,R-031,R-034">
+  <div class="container ftr__in">
+    <div class="ftr__brand">
+      <Logo />
+      <a class="textlink ftr__mail" href={mailto()}>{EMAIL}</a>
+      <p class="small ftr__geo">Київ та Київська область</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {ANCHORS.map((a) => <li><a class="ftr__link" href={a.href}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="ftr__future">
+      <ul>
+        {FUTURE.map((f) => <li><FutureLink note={SOON} class="ftr__soon">{f}</FutureLink></li>)}
+      </ul>
+    </div>
+    <p class="small ftr__copy">© {year} Вікна Києва</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { margin-top: var(--section-gap); border-top: var(--impost-m) solid var(--color-frame); padding-block: var(--space-xl) var(--space-lg); }
+  .ftr__in { display: grid; gap: var(--space-xl); }
+  .ftr__brand { display: grid; gap: var(--space-xs); justify-items: start; }
+  .ftr__mail { min-height: 44px; display: inline-flex; align-items: center; font-weight: var(--weight-strong); }
+  .ftr__geo, .ftr__copy { color: var(--color-muted); }
+  .ftr__nav ul, .ftr__future ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-lg); }
+  .ftr__link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text); text-decoration: none; }
+  .ftr__link:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .ftr__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  :global(.ftr__soon) { min-height: 44px; font-size: var(--text-sm); }
+  .ftr__copy { padding-top: var(--space-md); border-top: var(--impost-s) solid var(--color-surface); }
+
+  @media (min-width: 60rem) {
+    .ftr__in { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); column-gap: var(--space-lg); }
+    .ftr__copy { grid-column: 1 / -1; }
+  }
+</style>

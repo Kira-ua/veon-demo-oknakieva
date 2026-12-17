@@ -1,0 +1,48 @@
+---
+// Головна DEMO «Вікна Києва»: блоки й порядок — design/concept.md (veon-concept sections).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Lines from "../components/Lines.astro";
+import Proof from "../components/Proof.astro";
+import Rooms from "../components/Rooms.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { EMAIL } from "../data/content";
+
+const H1 = "Вікна REHAU у Києві та області — із заміром і монтажем під ключ";
+const title = "Вікна REHAU і WDS у Києві — замір і монтаж | Вікна Києва";
+const description = "Металопластикові вікна REHAU та бюджетні WDS у Києві й області: безкоштовний замір, доставка по Києву, монтаж під ключ. Напишіть на info@oknakieva.com.ua";
+
+// HomeAndConstructionBusiness: only confirmed data (no telephone, address or rating: none given).
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Вікна Києва",
+  email: EMAIL,
+  areaServed: [
+    { "@type": "City", name: "Київ" },
+    { "@type": "AdministrativeArea", name: "Київська область" },
+  ],
+  knowsLanguage: ["uk", "ru"],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <link slot="head" rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Lines />
+  <Proof />
+  <Rooms />
+  <Services />
+  <Process />
+  <Contact />
+  <Footer slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/page.ts";
+</script>

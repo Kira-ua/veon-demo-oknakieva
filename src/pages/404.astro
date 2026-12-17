@@ -1,0 +1,20 @@
+---
+// Службова 404: повертає на головну, без посилань на поточний сайт клієнта.
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+---
+<Base lang="uk" title="Сторінку не знайдено | Вікна Києва" description="Такої сторінки немає. Поверніться на головну сторінку «Вікна Києва».">
+  <section class="nf">
+    <div class="container nf__in">
+      <Logo />
+      <h1>Такої сторінки немає</h1>
+      <p class="lead">Можливо, адреса змінилася. Усе головне зібрано на першій сторінці.</p>
+      <a class="btn" href="/">На головну</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; border: var(--impost) solid var(--color-frame); }
+  .nf__in { display: grid; gap: var(--space-lg); justify-items: start; padding-block: var(--space-2xl); }
+</style>

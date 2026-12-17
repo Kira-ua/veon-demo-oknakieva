@@ -1,0 +1,106 @@
+---
+// Чотири лінійки = чотири стулки одного вікна (R-004). Однакові рядки в однаковому порядку, «Антикриза» рівноправна.
+// 1440: вікно 2×2; до 960: усі чотири стулки підряд, над ними якорі до кожної (без JS так само).
+import FutureLink from "./FutureLink.astro";
+import { LINES, SOON, mailto } from "../data/content";
+---
+<section id="lines" class="block lines" data-rec="R-004,R-005">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="split" data-reveal><span class="ln" style="--i:0">Чотири лінійки REHAU і&nbsp;WDS</span> <span class="ln" style="--i:1">за однаковими параметрами</span></h2>
+      <p class="lead">Рядки в однаковому порядку. Три лінійки на профілі REHAU, бюджетна «Антикриза» на профілях WDS.</p>
+    </div>
+
+    <nav class="lines__jump" aria-label="Лінійки вікон">
+      {LINES.map((l) => (
+        <a href={`#line-${l.id}`}>{l.name}</a>
+      ))}
+    </nav>
+
+    <div class="window">
+      {LINES.map((l) => (
+        <article class="sash" id={`line-${l.id}`} aria-labelledby={`name-${l.id}`}>
+          <div class="sash__in">
+            <header class="sash__head">
+              <h3 id={`name-${l.id}`}>{l.name}</h3>
+              <p class="small sash__brand">{l.brand}</p>
+            </header>
+            <dl class="params">
+              {l.params.map((p) => (
+                <div class="params__row">
+                  <dt>{p.label}</dt>
+                  <dd class:list={{ "params__open": p.missing }}>{p.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="sash__actions">
+              <a class="btn btn--quiet btn--s" href={mailto(`Замір: вікна «${l.name}»`)} data-rec="R-002">Замовити замір</a>
+              <FutureLink note={SOON} class="sash__more">Детальніше</FutureLink>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .window {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--impost);
+    background: var(--color-frame); border: var(--impost) solid var(--color-frame);
+  }
+  .sash { position: relative; background: var(--color-bg); min-width: 0; }
+  .sash::before {
+    content: ""; position: absolute; inset: 0; background: var(--color-surface);
+    opacity: 0; transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .sash__in { position: relative; display: grid; gap: var(--space-lg); padding: var(--space-lg) var(--space-md); transition: transform var(--dur-short) var(--ease-out); }
+  .sash__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+  .sash__brand { color: var(--color-muted); font-weight: var(--weight-strong); }
+
+  .params { display: grid; }
+  .params__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--impost-s) solid var(--color-surface); }
+  .params__row:first-child { border-top-color: var(--color-frame); }
+  .params dt { font-size: var(--text-sm); color: var(--color-muted); padding-top: 0.15em; }
+  .params dd { font-weight: var(--weight-strong); }
+  .params dd.params__open { font-weight: var(--weight-body); color: var(--color-muted); }
+
+  .sash__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+  :global(.sash__more) { min-height: 44px; font-size: var(--text-sm); }
+
+  /* phone and tablet: all four sashes in a row, anchors to each above them */
+  .lines__jump {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs); margin-bottom: var(--space-md);
+  }
+  .lines__jump a {
+    display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 48px; padding: 0 var(--space-xs); white-space: nowrap;
+    font: var(--weight-strong) var(--text-sm)/1 var(--font-body); color: var(--color-text); text-decoration: none;
+    border: 2px solid var(--color-frame); border-radius: var(--radius);
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .lines__jump a:hover { background: var(--color-frame); color: var(--color-bg); }
+  .lines__jump a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .lines__jump a:active { background: var(--color-surface); color: var(--color-text); }
+
+  @media (min-width: 30rem) {
+    .lines__jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 40rem) {
+    .sash__in { padding: var(--space-xl); }
+    .params__row { grid-template-columns: 9rem minmax(0, 1fr); }
+  }
+
+  @media (min-width: 60rem) {
+    .lines__jump { display: none; }
+    .window { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sash__in { padding: var(--space-xl) var(--space-2xl) var(--space-2xl); }
+    .sash:hover::before, .sash:focus-within::before { opacity: 1; }
+    .sash:hover .sash__in, .sash:focus-within .sash__in { transform: translate(6px, 6px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sash__in, .sash:hover .sash__in, .sash:focus-within .sash__in { transform: none; transition: none; }
+    .sash::before { transition: none; }
+    .lines__jump a { transition: none; }
+  }
+</style>

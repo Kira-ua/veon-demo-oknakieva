@@ -1,0 +1,74 @@
+---
+// 5 кроків (C-006): одна рама-фрамуга з п'яти вузьких стулок (1440) / вертикальна рама (390).
+// Скло — лише у кроку «Замір» (головна дія сторінки). Ціни доставки (C-008) — рядком під рамою.
+import { STEPS } from "../data/content";
+const KEY_STEP = "Замір";
+const delivery = STEPS.find((s) => s.extra);
+---
+<section id="process" class="block process">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="split" data-reveal><span class="ln" style="--i:0">Від листа до монтажу:</span> <span class="ln" style="--i:1">замір і доставка по&nbsp;Києву безкоштовно</span></h2>
+      <p class="lead">Що відбувається після вашого листа.</p>
+    </div>
+
+    <ol class="steps">
+      {STEPS.map((s, i) => (
+        <li class:list={["step", { "step--glass": s.title === KEY_STEP }]}>
+          <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{s.title}</h3>
+          <p class="step__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    {delivery?.extra && (
+      <p class="process__delivery">
+        <span class="process__delivery-h">{delivery.title}:</span>
+        {delivery.extra.map((e) => <span class="process__delivery-item">{e}</span>)}
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--impost);
+    background: var(--color-frame); border: var(--impost) solid var(--color-frame);
+  }
+  .step {
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--space-sm); row-gap: var(--space-2xs);
+    align-content: start; padding: var(--space-md); background: var(--color-bg); min-width: 0;
+  }
+  .step > :not(.step__num) { grid-column: 2; }
+  .step__num {
+    grid-row: 1 / span 2; padding-top: 0.2em;
+    font: var(--weight-strong) var(--text-sm)/1.2 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-muted);
+  }
+  .step h3 { font-size: var(--text-lead); line-height: 1.2; }
+  .step__text { color: var(--color-muted); font-size: var(--text-md); }
+  .step--glass { background: var(--color-surface); }
+  .step--glass .step__num { color: var(--color-accent); }
+  .step--glass .step__text { color: var(--color-text); }
+
+  .process__delivery {
+    display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md);
+    font-size: var(--text-md);
+  }
+  .process__delivery-h { font-weight: var(--weight-strong); }
+  .process__delivery-item { display: inline-flex; align-items: baseline; gap: var(--space-xs); }
+  .process__delivery-item::before { content: ""; width: 10px; height: var(--impost-s); background: var(--color-frame); flex-shrink: 0; transform: translateY(-0.3em); }
+
+  @media (min-width: 40rem) {
+    .step { padding: var(--space-lg); }
+  }
+  @media (min-width: 60rem) {
+    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .step { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); padding: var(--space-lg) var(--space-md) var(--space-xl); }
+    .step > :not(.step__num) { grid-column: 1; }
+    .step__num { grid-row: auto; padding-top: 0; margin-bottom: var(--space-xs); }
+  }
+  @media (min-width: 75rem) {
+    .step { padding-inline: var(--space-lg); }
+  }
+</style>

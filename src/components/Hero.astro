@@ -1,0 +1,146 @@
+---
+// Перший екран: вікно 2×2 у антрацитовій рамі (1440) / 1×2 (390). H1 у великій стулці, лінійки у «скляній»,
+// дія в нижній, географія в антрацитовій. Текст видно одразу; анімація лише в імпостах (рама збирається).
+import { EMAIL, LINES, mailto } from "../data/content";
+interface Props { h1: string }
+const { h1 } = Astro.props;
+// Keep the dash on the line of the word before it (text of the H1 is unchanged).
+const [before = h1, after = ""] = h1.split(" — ");
+const words = before.split(" ");
+const last = words.pop() ?? "";
+---
+<section id="hero" class="hero" data-rec="R-001,R-200">
+  <div class="container">
+    <div class="frame">
+      <div class="pane pane--a">
+        <h1>{words.join(" ")} <span class="nowrap">{last} —</span> {after}</h1>
+      </div>
+
+      <span class="impost impost--v" aria-hidden="true"></span>
+      <span class="impost impost--h" aria-hidden="true"></span>
+
+      <div class="pane pane--c">
+        <p class="hero__offer">Замірник приїде безкоштовно і розрахує вартість, доставка по Києву теж безкоштовна.</p>
+        <div class="hero__actions">
+          <a class="btn btn--wide" href={mailto()} data-rec="R-002">Замовити замір</a>
+          <p class="small hero__mail">або напишіть на <a class="textlink" href={mailto()}>{EMAIL}</a></p>
+        </div>
+      </div>
+
+      <nav class="pane pane--b" aria-label="Лінійки вікон" data-rec="R-004">
+        <ul class="hero__lines">
+          {LINES.map((l) => (
+            <li>
+              <a class="hero__line-link" href={`#line-${l.id}`} data-line={l.id}>
+                <span class="hero__line-name">{l.name}</span>
+                <span class="hero__line-profile">{l.profile}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <dl class="pane pane--d">
+        <div><dt class="small">Де працюємо</dt><dd class="hero__geo">Київ та Київська область</dd></div>
+        <div><dt class="small">Профілі</dt><dd class="hero__brands">REHAU і WDS</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-md) 0; }
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: var(--impost) solid var(--color-frame);
+    background: var(--color-bg);
+  }
+  .pane { min-width: 0; padding: var(--space-lg) var(--space-md); }
+  @media (min-width: 25rem) { .pane { padding-inline: var(--space-lg); } }
+
+  .pane--a { grid-row: 1; padding-bottom: var(--space-md); }
+  .pane--c { grid-row: 2; padding-top: 0; display: grid; gap: var(--space-lg); }
+  .impost--h { grid-row: 3; grid-column: 1 / -1; height: var(--impost); }
+  .impost--v { display: none; }
+  .pane--b { grid-row: 4; background: var(--color-surface); padding-block: var(--space-sm); }
+  .pane--d { grid-row: 5; background: var(--color-frame); color: var(--color-bg); display: grid; gap: var(--space-md); margin: 0; }
+  .pane--d dt { color: var(--color-surface); }
+
+  .impost { background: var(--color-frame); }
+
+  h1 { font-size: var(--text-display); max-width: 17ch; text-wrap: balance; }
+  @media (min-width: 60rem) { h1 { max-width: 21ch; } }
+  .nowrap { white-space: nowrap; }
+
+  .hero__offer { font-size: var(--text-md); max-width: 44ch; }
+  .hero__actions { display: grid; gap: var(--space-sm); justify-items: start; }
+  .hero__actions .btn--wide { justify-self: stretch; }
+  .hero__mail { color: var(--color-muted); }
+
+  .hero__lines li + li { border-top: var(--impost-s) solid var(--color-frame); }
+  .hero__line-link {
+    display: grid; gap: var(--space-3xs); padding-block: var(--space-sm);
+    color: var(--color-text); text-decoration: none;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .hero__line-name { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lead); line-height: 1.1; }
+  .hero__line-profile { font-size: var(--text-sm); color: var(--color-muted); }
+  .hero__line-link:hover .hero__line-name { color: var(--color-accent); }
+  .hero__line-link:hover { transform: translateX(6px); }
+  .hero__line-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  .hero__geo { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lead); line-height: 1.15; }
+  .hero__brands { font-weight: var(--weight-strong); }
+
+  /* the frame assembles: the mullions grow from their centre (transform only, text already in place) */
+  :global(.js) .impost--h { animation: grow-x var(--dur-frame) var(--ease-out) 80ms both; }
+  :global(.js) .impost--v { animation: grow-y var(--dur-frame) var(--ease-out) 80ms both; }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  @media (min-width: 40rem) {
+    .pane { padding: var(--space-xl); }
+    .pane--a { padding-bottom: var(--space-lg); }
+    .pane--c { padding-top: 0; }
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+    .hero__actions .btn--wide { justify-self: start; }
+    .hero__lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+    .hero__lines li + li { border-top: 0; }
+    .hero__lines li { border-top: var(--impost-s) solid var(--color-frame); }
+    .hero__lines li:nth-child(-n + 2) { border-top: 0; }
+  }
+
+  @media (min-width: 60rem) {
+    .hero { padding-block: var(--space-lg) 0; }
+    .frame {
+      grid-template-columns: minmax(0, 62fr) var(--impost) minmax(0, 38fr);
+      grid-template-rows: minmax(min-content, 64fr) var(--impost) minmax(min-content, 36fr);
+      min-height: calc(100svh - var(--header-h) - 2 * var(--space-lg));
+    }
+    .pane { padding: var(--space-xl) var(--space-xl); }
+    .pane--a { grid-row: 1; grid-column: 1; display: flex; align-items: flex-end; padding-block: var(--space-xl) var(--space-lg); }
+    h1 { font-size: min(var(--text-display), 4.5rem, 8.4svh); }
+    .pane--b { grid-row: 1; grid-column: 3; padding-block: var(--space-lg); display: flex; align-items: center; }
+    .pane--c { grid-row: 3; grid-column: 1; padding-block: var(--space-lg); align-content: center; }
+    .pane--d { grid-row: 3; grid-column: 3; align-content: center; }
+    .impost--v { display: block; grid-row: 1 / -1; grid-column: 2; width: var(--impost); }
+    .impost--h { grid-row: 2; grid-column: 1 / -1; position: relative; z-index: 1; }
+    .hero__lines { display: block; width: 100%; }
+    .hero__lines li { border-top: 0; }
+    .hero__lines li + li { border-top: var(--impost-s) solid var(--color-frame); }
+    .hero__line-link { padding-block: var(--space-md); }
+    .hero__line-name { font-size: var(--text-title); }
+    .hero__offer { font-size: var(--text-lead); }
+    .hero__geo { font-size: var(--text-title); }
+  }
+  @media (min-width: 60rem) and (max-height: 50rem) {
+    .pane { padding-block: var(--space-lg); }
+    .hero__line-link { padding-block: var(--space-sm); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .impost--h, :global(.js) .impost--v { animation: none; transform: none; }
+    .hero__line-link, .hero__line-link:hover { transition: none; transform: none; }
+  }
+</style>
